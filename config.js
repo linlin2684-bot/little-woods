@@ -1,0 +1,1 @@
+window.LITTLE_WOODS_CONFIG={apiKey:"AIzaSyC0l1gcdCMwcSK2wwjsJ0tXUPbZG9gSeGg",authDomain:"little-woods-285f1.firebaseapp.com",projectId:"little-woods-285f1",appId:"1:209736943449:web:c94050b567515b33a86e48"};
