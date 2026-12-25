@@ -39,7 +39,7 @@ const doneN=(u,s)=>modesOf(u).filter(m=>isDone(u,m[0],s)).length;
 const PATH=['warm','explore','notes','mine','q1','q2','q3'];
 const steps=u=>PATH.map(k=>modesOf(u).find(m=>m[0]==k)).filter(Boolean),extras=u=>modesOf(u).filter(m=>!PATH.includes(m[0]));
 const handed=u=>{const n=NB(u.id);return u.nb.t.every((_,i)=>n.k?.[i])&&u.nb.s.every((_,i)=>[1,3].includes(sayS(n,u.id,i)))};
-const passed=(u,k)=>isDone(u,k)||k=='mine'&&handed(u);
+const passed=(u,k)=>isDone(u,k)||k=='mine'&&handed(u)||k=='warm'&&(U(u.id).cloze>0||U(u.id).q1>0);
 const nextStep=u=>steps(u).find(m=>!passed(u,m[0]));
 const nextBtn=u=>{const m=nextStep(u);return m?act('下一步：'+m[1],`data-go="#/u/${u.id}/${m[0]}"`):act('這一節走完了，回森林','data-go="#/"')};
 const lvOpen=(u,n)=>me.teacher||n==1||(U(u.id)['q'+(n-1)]||0)>=80;
